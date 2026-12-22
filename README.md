@@ -36,7 +36,7 @@ cd VideoShell
 pip install .
 ```
 
-Use Bash or Zsh on Linux and macOS, and PowerShell 5.1 (or PowerShell 7) with PSReadLine on Windows (`cmd.exe` isn't supported).
+Use Bash or Zsh on Linux and macOS, and PowerShell 5.1 (or PowerShell 7) with PSReadLine on Windows (`cmd.exe` isn't supported *yet*).
 
 ## Pick a look
 
