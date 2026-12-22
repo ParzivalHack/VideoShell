@@ -95,7 +95,7 @@ class Capture:
                 return False
             self.state = "wait"
             if cmd.strip() and not re.fullmatch(
-                rb"(?:videoshell\s+stop|exit(?:\s+[+-]?\d+)?|logout)\s*;?",
+                rb"(?:videoshell(?:\.exe)?\s+stop|exit(?:\s+[+-]?\d+)?|logout)\s*;?",
                 cmd.strip(), re.I if os.name == "nt" else 0
             ):
                 self.emit("prompt", self.prompt)

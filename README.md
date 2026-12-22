@@ -1,5 +1,5 @@
 # VideoShell - Turn your terminal session into a shareable MP4 video
-Run your commands once, then replay them with animated typing, the original prompt, and the output in order. Your desktop stays out of the picture.
+Run your commands once, then replay them with animated typing and the output in order. Your desktop stays out of the picture.
 
 Great for **tutorials**, **bug** and **vulnerability reports**, **video PoCs**, and those “how tf did you do that?” moments :)
 
@@ -36,7 +36,7 @@ Use Bash or Zsh on Linux and macOS, and PowerShell 5.1 (or PowerShell 7) with PS
 
 ## Pick a look
 
-The theme follows the recording OS when available. Choose any of the six looks on any platform. Your prompt stays yours.
+By default, replay keeps your prompt and follows the recording OS. Choosing `--theme` gives the video a sample prompt for that platform, regardless of where you recorded it. The displayed user and hostname are illustrative. Commands still come from your recording.
 
 <details>
 <summary><strong>macOS</strong> · <code>--theme macos</code></summary>
@@ -104,6 +104,7 @@ videoshell --generate --theme kali --title "Debugging a build" --speed 1.5 --max
 | `--title TEXT` | Centers a title above the terminal. |
 | `--title-color COLOR` | Accepts a name like `coral` or quoted hex like `"#ff5555"`. |
 | `--theme NAME` | Picks a look from the demos above. |
+| `--hide-path` | Shows `./Desktop` in every prompt. Also replaces exact copies of recognized absolute or home-relative prompt paths in commands and output. |
 | `--speed FLOAT` | Sets playback speed. Defaults to `1`. |
 | `--max-idle SECONDS` | Caps pauses before speed adjustment. Defaults to `2`. |
 | `--redact REGEX` | Masks matches in the video. Repeat for more patterns. |
@@ -114,10 +115,12 @@ videoshell --generate --theme kali --title "Debugging a build" --speed 1.5 --max
 ```python
 from videoshell import render_session
 
-digest = render_session("session.jsonl", "demo.mp4", theme="arch", speed=1.5)
+digest = render_session("session.jsonl", "demo.mp4", theme="arch", hide_path=True, speed=1.5)
 ```
 
 ## Before you share
+
+`--hide-path` uses a themed prompt even when the original prompt is unrecognized. Other paths, aliases and alternative spellings can still appear in the video. Use `--redact` for additional sensitive text. Neither option changes the saved session.
 
 VideoShell uses a pseudo-terminal and temporary shell hooks to capture submitted commands and timed output. It doesn't save raw keystrokes or edit your shell config. Custom prompts, full-screen apps, unusual control sequences, and missing glyphs can affect replay.
 

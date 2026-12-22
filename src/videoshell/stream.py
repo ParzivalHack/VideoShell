@@ -15,8 +15,27 @@ class TerminalStream:
         self.state = ""
         self.pending = ""
         self.escaped = False
+        self.conpty = False
+        self.await_position = False
+        self.row_offset = 0
 
     def dispatch(self, value):
+        if self.conpty and getattr(self.screen, "primary", None) is None:
+            # ConPTY echoes the cursor position after DSR. The original
+            # window can include startup rows that were never recorded.
+            if value == "\x1b[6n":
+                self.await_position = True
+                return
+            if value.startswith("\x1b[") and value.endswith("H"):
+                coords = value[2:-1].split(";")
+                if len(coords) == 2 and all(x.isdecimal() for x in coords):
+                    row, col = map(int, coords)
+                    if self.await_position and col == self.screen.cursor.x + 1:
+                        self.row_offset = row - self.screen.cursor.y - 1
+                    value = f"\x1b[{max(1,row-self.row_offset)};{col}H"
+            if value in ("\x1b[2J", "\x1b[H", "\x1bc"):
+                self.row_offset = 0
+            self.await_position = False
         try:
             self.parser.feed(value)
         except (ValueError, TypeError, LookupError, OverflowError, AssertionError,

@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "videoshell"
-version = "0.1.0"
+version = "0.1.1"
 description = "Record shell sessions and replay them as terminal-styled MP4 videos"
 readme = "README.md"
 requires-python = ">=3.9"
-license = {file = "LICENSE"}
+license = {file = "LICENSE.md"}
 dependencies = [
   "pyte==0.8.2",
   "Pillow==11.3.0; python_version == '3.9'",

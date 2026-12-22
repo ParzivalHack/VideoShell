@@ -7,7 +7,10 @@ import re
 import subprocess
 import tempfile
 import warnings
+from copy import deepcopy
 from pathlib import Path
+from .prompts import directory_label, styled_prompt
+from .progress import windows_events
 from .window import THEMES, background, default_theme, font
 from .stream import TerminalStream
 from PIL import ImageDraw, ImageColor
@@ -127,6 +130,14 @@ def paint(screen, theme="debian", title="", title_color=None, redact=(), waterma
             index = sum(len(line[j].data) for j in range(col)) if masked else 0
             if masked.intersection(range(index, index+len(c.data))):
                 draw.rectangle(block, fill=fg)
+            elif c.data == "㉿":
+                # DejaVu Sans Mono lacks the double-width Korean KS symbol.
+                r = min(width, ch) * .44
+                cx, cy = x + width/2, y + ch/2
+                draw.ellipse((cx-r, cy-r, cx+r, cy+r), outline=ink, width=max(1,size//14))
+                for letter, dx, dy in (("K", -.28, -.16), ("S", .26, .16)):
+                    draw.text((cx+dx*r, cy+dy*r), letter, font=font(max(1, int(r)), True),
+                              fill=ink, anchor="mm")
             elif c.data != " ":
                 face = font(size, c.bold, c.italics)
                 if ord(c.data[0]) > 127 and bytes(face.getmask(c.data)) == bytes(face.getmask("\uffff")):
@@ -150,6 +161,8 @@ def paint(screen, theme="debian", title="", title_color=None, redact=(), waterma
 def frames(events, speed=1., max_idle=2., **style):
     head = events[0]
     screen, stream = terminal(head["cols"], head["rows"])
+    stream.conpty = head.get("os") == "Windows"
+    overlay = None
     previous = None
     clock = 0.
     emitted = 0
@@ -159,18 +172,24 @@ def frames(events, speed=1., max_idle=2., **style):
         clock += seconds * FPS / speed
         count = max(minimum, round(clock)-emitted)
         if count:
-            frame = paint(screen, **style)
+            frame = paint(overlay if overlay is not None else screen, **style)
             emitted += count
             clock = max(clock, emitted)
             for _ in range(count):
                 yield frame
 
-    for e in events[1:]:
+    playback = windows_events(events[1:]) if stream.conpty else events[1:]
+    for e in playback:
         kind = e["type"]
         if previous is not None and kind != "command":
             yield from hold(min(max_idle, max(0, e["t"]-previous)/1e6))
         previous = e["t"]
-        if kind == "resize":
+        if kind == "progress":
+            overlay = deepcopy(screen)
+            TerminalStream(overlay).feed(e["data"])
+        elif kind == "progress_end":
+            overlay = None
+        elif kind == "resize":
             screen.resize(lines=e["rows"], columns=e["cols"])
         elif kind == "prompt":
             stream.feed(e["data"])
@@ -224,10 +243,14 @@ def validate(speed, max_idle, title_color, redact):
         raise ValueError(f"Invalid --redact regex ({exc})") from exc
 
 
-def mask(events, patterns):
+def mask(events, patterns, directories=()):
     # Match complete commands before animation and coalesce adjacent output
     # for matching, preserving the original byte offsets for playback.
     from itertools import groupby
+    paths = sorted({p for p in directories if len(p) > 1 and
+                    (p.startswith(("/", "~/", "\\\\")) or re.match(r"^[A-Za-z]:[\\/]", p))},
+                   key=len, reverse=True)
+    path_pattern = re.compile("|".join(map(re.escape, paths))) if paths else None
     for kind, group in groupby(events, key=lambda e: e["type"]):
         if kind not in {"command", "output", "prompt"}:
             continue
@@ -241,9 +264,18 @@ def mask(events, patterns):
                 visible.append(m[0])
                 positions.append(m.start())
         hidden = set()
+        replacements = {}
+        visible_text = "".join(visible)
         for pattern in patterns:
-            for hit in pattern.finditer("".join(visible)):
+            for hit in pattern.finditer(visible_text):
                 hidden.update(positions[hit.start():hit.end()])
+        if path_pattern and kind != "prompt":
+            for hit in path_pattern.finditer(visible_text):
+                matched = positions[hit.start():hit.end()]
+                hidden.update(matched)
+                replacements[matched[0]] = b"./Desktop"
+                for pos in matched[1:]:
+                    replacements[pos] = b""
         if hidden:
             offset = 0
             chunks = iter(parts)
@@ -257,7 +289,9 @@ def mask(events, patterns):
                     replacement.clear()
                     part = next(chunks)
                     end += len(part["data"])
-                if i in hidden and wcwidth(char) >= 0:
+                if i in replacements:
+                    replacement.extend(replacements[i])
+                elif i in hidden and wcwidth(char) >= 0:
                     encoded_mask = b"*" * wcwidth(char)
                     replacement.extend(encoded_mask)
                 else:
@@ -269,16 +303,24 @@ def mask(events, patterns):
 
 
 def render_session(session, output, *, title="", title_color=None, theme=None,
-                   speed=1., max_idle=2., redact=(), watermark=True):
+                   speed=1., max_idle=2., redact=(), watermark=True, hide_path=False):
     """Render a JSONL session to MP4 and return the input SHA-256."""
     patterns = validate(speed, max_idle, title_color, redact)
     events, digest = read_session(session)
+    style_prompts = theme is not None or hide_path
     if theme is None:
         theme = default_theme(events[0])
     if theme not in THEMES:
         raise ValueError("Unknown theme")
-    if patterns:
-        mask(events, patterns)
+    directories = set()
+    if style_prompts:
+        for event in events:
+            if event["type"] == "prompt":
+                if hide_path:
+                    directories.add(directory_label(event["data"]))
+                event["data"] = styled_prompt(theme, event["data"], hide_path)
+    if patterns or directories:
+        mask(events, patterns, directories)
     if not any(e["type"] == "command" for e in events):
         raise ValueError("No recorded commands. Check shell hook support.")
     import imageio_ffmpeg

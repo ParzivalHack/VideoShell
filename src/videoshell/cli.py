@@ -37,6 +37,8 @@ def main(args=None):
     parser.add_argument("--title")
     parser.add_argument("--title-color")
     parser.add_argument("--theme", choices=THEMES)
+    parser.add_argument("--hide-path", action="store_true", default=None,
+                        help="Show ./Desktop in place of the prompt directory")
     parser.add_argument("--speed", type=float)
     parser.add_argument("--max-idle", type=float)
     parser.add_argument("--redact", action="append")

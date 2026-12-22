@@ -39,7 +39,8 @@ class PowerShellTests(unittest.TestCase):
 
         thread = threading.Thread(target=drain, daemon=True)
         thread.start()
-        commands = ["Write-Host green -ForegroundColor Green",
+        commands = ["Set-Alias videoshell Write-Error",
+                    "Write-Host green -ForegroundColor Green",
                     'foreach ($i in 1..3) { [Console]::Write("\u0060r[###] $i"); Start-Sleep -Milliseconds 120 }',
                     'if ($true) {\r"multiline"\r}', '1/0',
                     'python -c "import time;print(\'\\033[?1049h\\033[2J\\033[Hfull-screen\',flush=True);time.sleep(.4);print(\'\\033[?1049l\')"']

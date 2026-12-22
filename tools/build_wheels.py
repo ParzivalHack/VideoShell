@@ -5,21 +5,25 @@ from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "dist" / "upload"
 PLATFORMS = ("win_amd64", "manylinux_2_28_x86_64")
 
 
 def main():
-    OUT.mkdir(parents=True, exist_ok=True)
+    version = subprocess.check_output(
+        [sys.executable, "-c", "import setuptools; setuptools.setup()", "--version"],
+        cwd=ROOT, text=True,
+    ).strip().splitlines()[-1]
+    out = ROOT / "dist" / "upload" / version
+    out.mkdir(parents=True, exist_ok=True)
     wheels = []
     for platform in PLATFORMS:
         subprocess.run(
             [sys.executable, "-c", "import setuptools; setuptools.setup()",
-             "bdist_wheel", "--plat-name", platform, "--dist-dir", str(OUT)],
+             "bdist_wheel", "--plat-name", platform, "--dist-dir", str(out)],
             cwd=ROOT, check=True,
         )
         tag = "py3-none-" + platform
-        wheel, = OUT.glob(f"videoshell-*-{tag}.whl")
+        wheel = out / f"videoshell-{version}-{tag}.whl"
         with ZipFile(wheel) as archive:
             metadata, = [n for n in archive.namelist() if n.endswith(".dist-info/WHEEL")]
             if f"Tag: {tag}" not in archive.read(metadata).decode().splitlines():
