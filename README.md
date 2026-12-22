@@ -1,7 +1,7 @@
-# VideoShell - Turn your terminal session into a shareable MP4 video**
+# VideoShell - Turn your terminal session into a shareable MP4 video
 Run your commands once, then replay them with animated typing, the original prompt, and the output in order. Your desktop stays out of the picture.
 
-Great for tutorials, bug and vulnerability reports, video PoCs, and those “wait, how did you do that?” moments :)
+Great for **tutorials**, **bug** and **vulnerability reports**, **video PoCs**, and those “how tf did you do that?” moments :)
 
 ## Quick start
 
