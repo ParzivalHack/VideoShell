@@ -1,5 +1,9 @@
-# VideoShell - Turn your terminal session into a shareable MP4 video
+# VideoShell - Easily turn your terminal session into a shareable MP4 video
 Run your commands once, then replay them with animated typing and the output in order. Your desktop stays out of the picture.
+
+VideoShell is a Python library and cli tool that records your shell session as you work. It saves locally the commands you run, what the terminal prints, and when it all happens. Since it never captures your screen, you can switch windows, check the docs, or get a notification halfway through, without any of that ending up in the video.
+
+Finally reproduced that bug after ten tries? **Keep the take that worked.** You can trim long pauses, speed up the replay, mask sensitive text, or try any of six terminal themes, all from the same recording. Generate as many versions as you like, without running a single command again.
 
 Great for **tutorials**, **bug** and **vulnerability reports**, **video PoCs**, and those “how tf did you do that?” moments :)
 
@@ -43,7 +47,7 @@ By default, replay keeps your prompt and follows the recording OS. Choosing `--t
 
 Terminal with an indigo backdrop.
 
-https://github.com/user-attachments/assets/3a9e18f6-bcca-44c2-ac82-34084f386f27
+https://github.com/user-attachments/assets/999ea5f2-34e0-48f6-aa65-9d58fc27e71a
 
 </details>
 
@@ -52,7 +56,7 @@ https://github.com/user-attachments/assets/3a9e18f6-bcca-44c2-ac82-34084f386f27
 
 Windows Terminal with blue folds.
 
-https://github.com/user-attachments/assets/26d1d2a2-9aa1-449e-95f4-5fc31c5bd517
+https://github.com/user-attachments/assets/bc0143d9-d183-4975-a7e8-137757c028c3
 
 </details>
 
@@ -61,7 +65,7 @@ https://github.com/user-attachments/assets/26d1d2a2-9aa1-449e-95f4-5fc31c5bd517
 
 GNOME Terminal with teal hills.
 
-https://github.com/user-attachments/assets/b4b4c8fd-19fa-42cf-b3fe-8e41c2b1497f
+https://github.com/user-attachments/assets/23acc004-e2c6-4dba-8088-e4afec10b51c
 
 </details>
 
@@ -70,7 +74,7 @@ https://github.com/user-attachments/assets/b4b4c8fd-19fa-42cf-b3fe-8e41c2b1497f
 
 Ptyxis with purple waves.
 
-https://github.com/user-attachments/assets/6eb4442c-c118-403d-994d-e0f70ee34e64
+https://github.com/user-attachments/assets/4e48e651-38f3-423f-a64c-c0b942141a05
 
 </details>
 
@@ -79,7 +83,7 @@ https://github.com/user-attachments/assets/6eb4442c-c118-403d-994d-e0f70ee34e64
 
 QTerminal on Xfce.
 
-https://github.com/user-attachments/assets/e852cbed-3e11-4243-8381-8b83b5033145
+https://github.com/user-attachments/assets/4bb16897-f1d8-4ef5-8ef3-d61c2ffbfdb4
 
 </details>
 
@@ -88,7 +92,7 @@ https://github.com/user-attachments/assets/e852cbed-3e11-4243-8381-8b83b5033145
 
 A tiled foot terminal under Sway.
 
-https://github.com/user-attachments/assets/8a2e4e76-af9c-44a8-a242-fbd8822548e7
+https://github.com/user-attachments/assets/257d67df-e0da-40bc-a9a7-78daf6106583
 
 </details>
 
