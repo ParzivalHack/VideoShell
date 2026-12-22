@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=70.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "videoshell"
+version = "0.1.0"
+description = "Record shell sessions and replay them as terminal-styled MP4 videos"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+dependencies = [
+  "pyte==0.8.2",
+  "Pillow==11.3.0; python_version == '3.9'",
+  "Pillow==12.2.0; python_version >= '3.10' and python_version < '3.15'",
+  "Pillow==13.0.0; python_version >= '3.15'",
+  "wcwidth==0.7.0",
+  "imageio-ffmpeg==0.6.0",
+  "pywinpty==3.0.3; sys_platform == 'win32' and python_version == '3.9'",
+  "pywinpty>=3.1.2,<4; sys_platform == 'win32' and python_version >= '3.10'",
+]
+
+[project.urls]
+Repository = "https://github.com/ParzivalHack/VideoShell"
+
+[project.scripts]
+videoshell = "videoshell.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+videoshell = ["*.rc", "*.env", "*.ps1", "*.ttf", "LICENSE_DEJAVU"]
+

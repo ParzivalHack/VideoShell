@@ -1,0 +1,10 @@
+.work/
+.deps/
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+build/
+*.jsonl
+*.mp4
+

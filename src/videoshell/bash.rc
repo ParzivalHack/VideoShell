@@ -1,0 +1,41 @@
+[[ ! -r ~/.bashrc ]] || source ~/.bashrc
+__vs_key='@KEY@'
+set -o history
+shopt -s cmdhist lithist
+unset HISTCONTROL HISTIGNORE
+__vs_before() {
+    local HISTTIMEFORMAT='__vs__' line
+    line=$(builtin history 1; printf .)
+    line=${line#*__vs__}
+    line=${line%$'\n.'}
+    printf '\033]133;VS;%s;C;%s\a' "$__vs_key" "$(printf %s "$line" | command base64 | tr -d '\r\n')"
+}
+__vs_prompt() {
+    local status=$?
+    __vs_ready=0
+    printf '\033]133;VS;%s;D;%d\a' "$__vs_key" "$status"
+    return "$status"
+}
+__vs_last() {
+    PS1=${PS1%"$__vs_tail"}$__vs_tail
+    printf '\033]133;VS;%s;A\a' "$__vs_key"
+    __vs_ready=1
+}
+__vs_tail='\[\e]133;VS;@KEY@;B\a\]'
+if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )); then
+    PROMPT_COMMAND="__vs_prompt
+${PROMPT_COMMAND-}
+__vs_last"
+else
+    PROMPT_COMMAND=(__vs_prompt "${PROMPT_COMMAND[@]}" __vs_last)
+fi
+if (( BASH_VERSINFO[0] > 4 || (BASH_VERSINFO[0] == 4 && BASH_VERSINFO[1] >= 4) )); then
+    PS0='$(__vs_before)'$PS0
+else
+    trap 'if [[ $__vs_ready == 1 && $BASH_COMMAND != __vs_prompt ]]; then __vs_ready=0; __vs_before; fi' DEBUG
+fi
+videoshell() {
+    if [[ $# == 1 && $1 == stop ]]; then exit 0; fi
+    command videoshell "$@"
+}
+

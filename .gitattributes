@@ -1,0 +1,4 @@
+*.rc text eol=lf
+*.env text eol=lf
+*.ttf binary
+

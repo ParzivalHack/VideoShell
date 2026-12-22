@@ -1,0 +1,28 @@
+if [[ -n $VS_HAD_ZDOT ]]; then
+    export ZDOTDIR=$VS_REAL_ZDOT
+else
+    unset ZDOTDIR
+fi
+unset VS_HAD_ZDOT VS_REAL_ZDOT
+[[ ! -r ${ZDOTDIR:-$HOME}/.zshrc ]] || source "${ZDOTDIR:-$HOME}/.zshrc"
+autoload -Uz add-zsh-hook
+__vs_preexec() {
+    printf '\033]133;VS;@KEY@;C;%s\a' "$(printf %s "$1" | command base64 | tr -d '\r\n')"
+}
+__vs_end() {
+    local rc=$?
+    printf '\033]133;VS;@KEY@;D;%d\a' "$rc"
+    return $rc
+}
+__vs_prompt() {
+    local tail=$'%{\e]133;VS;@KEY@;B\a%}'
+    PROMPT="${PROMPT%"$tail"}$tail"
+    printf '\033]133;VS;@KEY@;A\a'
+}
+precmd_functions=(__vs_end $precmd_functions __vs_prompt)
+add-zsh-hook preexec __vs_preexec
+videoshell() {
+    if [[ $# == 1 && $1 == stop ]]; then exit 0; fi
+    command videoshell "$@"
+}
+
