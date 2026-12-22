@@ -8,7 +8,7 @@ Great for **tutorials**, **bug** and **vulnerability reports**, **video PoCs**, 
 ```bash
 videoshell start
 echo "Hello from VideoShell"
-videoshell stop
+videoshell stop # "exit" works as well
 videoshell --generate --title "First run"
 ```
 
@@ -43,7 +43,7 @@ The theme follows the recording OS when available. Choose any of the six looks o
 
 Terminal with an indigo backdrop.
 
-<!-- Paste the macOS demo video URL here on its own line. -->
+https://github.com/user-attachments/assets/3a9e18f6-bcca-44c2-ac82-34084f386f27
 
 </details>
 
@@ -52,7 +52,7 @@ Terminal with an indigo backdrop.
 
 Windows Terminal with blue folds.
 
-<!-- Paste the Windows demo video URL here on its own line. -->
+https://github.com/user-attachments/assets/26d1d2a2-9aa1-449e-95f4-5fc31c5bd517
 
 </details>
 
@@ -61,7 +61,7 @@ Windows Terminal with blue folds.
 
 GNOME Terminal with teal hills.
 
-<!-- Paste the Debian demo video URL here on its own line. -->
+https://github.com/user-attachments/assets/b4b4c8fd-19fa-42cf-b3fe-8e41c2b1497f
 
 </details>
 
@@ -70,7 +70,7 @@ GNOME Terminal with teal hills.
 
 Ptyxis with purple waves.
 
-<!-- Paste the Ubuntu demo video URL here on its own line. -->
+https://github.com/user-attachments/assets/6eb4442c-c118-403d-994d-e0f70ee34e64
 
 </details>
 
@@ -79,7 +79,7 @@ Ptyxis with purple waves.
 
 QTerminal on Xfce.
 
-<!-- Paste the Kali demo video URL here on its own line. -->
+https://github.com/user-attachments/assets/e852cbed-3e11-4243-8381-8b83b5033145
 
 </details>
 
@@ -88,7 +88,7 @@ QTerminal on Xfce.
 
 A tiled foot terminal under Sway.
 
-<!-- Paste the Arch demo video URL here on its own line. -->
+https://github.com/user-attachments/assets/8a2e4e76-af9c-44a8-a242-fbd8822548e7
 
 </details>
 
