@@ -1,12 +1,11 @@
-# VideoShell
+# VideoShell - Turn your terminal session into a shareable MP4 video**
+Run your commands once, then replay them with animated typing, the original prompt, and the output in order. Your desktop stays out of the picture.
 
-**Turn a terminal session into a shareable MP4.** Run your commands once, then replay them with animated typing, the original prompt, and the output in order. Your desktop stays out of the picture.
-
-Great for quick tutorials, bug reports, and those “wait, how did you do that?” moments.
+Great for tutorials, bug and vulnerability reports, video PoCs, and those “wait, how did you do that?” moments :)
 
 ## Quick start
 
-```sh
+```bash
 videoshell start
 echo "Hello from VideoShell"
 videoshell stop
@@ -22,18 +21,18 @@ VideoShell requires Python 3.9 or newer. Use a virtual environment if you're ins
 **Windows x64 and Linux x86-64** (glibc 2.28+)
 
 ```sh
-python -m pip install videoshell
+pip install videoshell
 ```
 
 **macOS** (from source)
 
 ```sh
-git clone https://github.com/ParzivalHack/VideoShell.git
+git clone https://github.com/ParzivalHack/VideoShell
 cd VideoShell
-python3 -m pip install .
+pip install .
 ```
 
-Use Bash or Zsh on Linux and macOS, or Windows PowerShell 5.1 or PowerShell 7 with PSReadLine on Windows. `cmd.exe` isn't supported.
+Use Bash or Zsh on Linux and macOS, and PowerShell 5.1 (or PowerShell 7) with PSReadLine on Windows (`cmd.exe` isn't supported).
 
 ## Pick a look
 
@@ -126,4 +125,4 @@ VideoShell uses a pseudo-terminal and temporary shell hooks to capture submitted
 
 Generation prints the session's SHA-256. Comparing it with a hash shared earlier can reveal changes. It can't prove a session is authentic.
 
-[MIT license](https://github.com/ParzivalHack/VideoShell/blob/main/LICENSE) · [DejaVu Sans Mono license](https://github.com/ParzivalHack/VideoShell/blob/main/src/videoshell/LICENSE_DEJAVU)
+[Apache 2.0 license](https://github.com/ParzivalHack/VideoShell/blob/main/LICENSE.md) · [DejaVu Sans Mono license](https://github.com/ParzivalHack/VideoShell/blob/main/src/videoshell/LICENSE_DEJAVU)
