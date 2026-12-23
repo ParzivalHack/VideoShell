@@ -5,7 +5,7 @@ VideoShell is a Python library and cli tool that records your shell session as y
 
 Finally reproduced that bug after ten tries? **Keep the take that worked.** You can trim long pauses, speed up the replay, mask sensitive text, or try any of six terminal themes, all from the same recording. Generate as many versions as you like, without running a single command again.
 
-Great for **tutorials**, **bug** and **vulnerability reports**, **video PoCs**, and those “how tf did you do that?” moments :)
+Great for **tutorials and courses**, **bug** and **vulnerability reports**, **video PoCs**, **documentation** and **articles**:)
 
 ## Quick start
 
